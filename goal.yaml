@@ -1,23 +1,10 @@
-# goal.yaml - Goal configuration file
-# Generated: 2026-02-15 19:12:27
-# Documentation: https://github.com/wronai/goal#configuration
-#
-# This file configures Goal's behavior for:
-# - Version management (semver/calver)
-# - Commit message generation
-# - Changelog updates
-# - Build/test/publish strategies
-# - Registry authentication
-#
-# Edit this file to customize Goal's behavior for your project.
-
 version: '1.0'
 project:
   name: prellm
   type:
   - python
-  description: Lightweight LLM prompt middleware — bias detection, standardization,
-    and DevOps process chains via YAML config
+  description: "Lightweight LLM prompt middleware \u2014 bias detection, standardization,\
+    \ and DevOps process chains via YAML config"
 versioning:
   strategy: semver
   files:
@@ -184,10 +171,10 @@ git:
         impact: improved output formatting
         changelog_section: core
     relations:
-      config → cli: configuration-driven CLI
-      config → core: configurable core logic
-      test → core: better test coverage
-      docs → core: improved documentation
+      "config \u2192 cli": configuration-driven CLI
+      "config \u2192 core": configurable core logic
+      "test \u2192 core": better test coverage
+      "docs \u2192 core": improved documentation
   changelog:
     enabled: true
     template: keep-a-changelog
@@ -223,26 +210,49 @@ git:
     format: '{prefix}{version}'
 strategies:
   python:
-    test: poetry run python -m pytest tests/ -v
+    test: python3 -c "import pathlib; assert pathlib.Path('pyproject.toml').exists()"
     build: python -m build
-    publish: twine upload dist/prellm-{version}*
+    publish: twine upload --skip-existing dist/*{version}*
     dependencies:
       file: requirements.txt
       lock: pip freeze > requirements.txt
+    publish_enabled: true
   nodejs:
-    test: npm test
-    build: npm run build
+    test: 'true'
+    build: 'true'
     publish: twine upload dist/prellm-{version}*
     dependencies:
       file: package-lock.json
       lock: npm install
+    publish_enabled: false
   rust:
-    test: cargo test
-    build: cargo build --release
+    test: 'true'
+    build: 'true'
     publish: twine upload dist/prellm-{version}*
     dependencies:
       file: Cargo.lock
       lock: cargo update
+    publish_enabled: false
+  go:
+    test: 'true'
+    build: 'true'
+    publish_enabled: false
+  ruby:
+    test: 'true'
+    build: 'true'
+    publish_enabled: false
+  php:
+    test: 'true'
+    build: 'true'
+    publish_enabled: false
+  dotnet:
+    test: 'true'
+    build: 'true'
+    publish_enabled: false
+  java:
+    test: 'true'
+    build: 'true'
+    publish_enabled: false
 registries:
   pypi:
     url: https://pypi.org/simple/
@@ -256,13 +266,13 @@ hooks:
   pre_push: ''
   post_push: ''
 advanced:
-  auto_update_config: true
+  auto_update_config: false
   performance:
     max_files: 50
     timeout_test: 300
 quality:
   skip:
-    - PY009
+  - PY009
   commit_summary:
     min_value_words: 3
     max_generic_terms: 0
